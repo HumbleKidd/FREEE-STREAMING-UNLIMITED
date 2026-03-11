@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Stream Nitro Bundle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style id="armor-styles">
+        :root {
+            --glass: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --neo-blue: #00f2ff;
+            --neo-purple: #7000ff;
+            --neo-pink: #ff00c8;
+            --text-main: #ffffff;
+            --lively-yellow: #f8ff00;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #050505;
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .bg-blob {
+            position: fixed;
+            z-index: -1;
+            filter: blur(90px);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: float 20s infinite alternate;
+        }
+
+        .blob-1 { width: 450px; height: 450px; background: var(--neo-purple); top: -150px; right: -100px; }
+        .blob-2 { width: 400px; height: 400px; background: var(--neo-blue); bottom: -100px; left: -80px; animation-delay: -5s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 60px) scale(1.15); }
+        }
+
+        #app-wrapper {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 24px;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        @media (min-width: 1024px) {
+            #app-wrapper { max-width: 1100px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
+        }
+
+        header { margin-top: 20px; }
+
+        h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(2.8rem, 9vw, 4.5rem);
+            line-height: 0.85;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            background: linear-gradient(180deg, #fff 30%, #666);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .lively-accent {
+            color: var(--lively-yellow);
+            -webkit-text-fill-color: var(--lively-yellow);
+            font-style: italic;
+        }
+
+        /* Updated Icon Sphere - Larger & Popping */
+        .icon-sphere {
+            width: 80px; /* Increased size */
+            height: 80px; /* Increased size */
+            border-radius: 24px;
+            background: linear-gradient(135deg, var(--neo-blue), var(--neo-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 30px rgba(0, 242, 255, 0.4);
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .icon-sphere:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .icon-sphere svg { 
+            width: 40px; /* Increased icon size */
+            height: 40px; 
+            fill: white; 
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 35px;
+            padding: 32px;
+            margin-bottom: 24px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .category-tag {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 100px;
+            background: rgba(255, 255, 255, 0.08);
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            border: 1px solid var(--glass-border);
+            color: var(--neo-blue);
+        }
+
+        .service-row {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .buy-zone {
+            background: #ffffff;
+            color: #000;
+            border-radius: 45px;
+            padding: 45px 35px;
+            position: relative;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+            text-align: center;
+        }
+
+        .value-badge {
+            background: #f0f0f0;
+            color: #ff3d00;
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 0.9rem;
+            text-decoration: line-through;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .price-hero {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 4rem;
+            margin-bottom: 5px;
+            line-height: 1;
+            color: #000;
+        }
+
+        .price-hero span { font-size: 1.2rem; vertical-align: top; margin-top: 10px; display: inline-block; }
+
+        #paypal-container-EHHY23F6JBC3E {
+            margin-top: 35px;
+            width: 100%;
+        }
+
+        .reveal {
+            animation: revealUp 0.8s ease forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes revealUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+
+    <div id="app-wrapper">
+        
+        <header class="reveal">
+            <div class="category-tag">Live Access 2026</div>
+            <h1>Stream <br><span class="lively-accent">Everything</span> <br>Free.</h1>
+            <p style="color: #bbb; margin-bottom: 35px; font-size: 1.15rem; font-weight: 500;">Ditch the monthly bills. Get every movie, show, and cable channel in one elite bundle.</p>
+            
+            <div class="glass-card">
+                <div class="service-row">
+                    <div class="icon-sphere">
+                        <svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zM8 15V7l7 4-7 4z"/></svg>
+                    </div>
+                    <div>
+                        <h4 style="font-weight: 900; font-size: 1.2rem; color: var(--neo-blue);">PREMIUM CABLE</h4>
+                        <p style="font-size: 0.95rem; color: #ccc;">Live Sports & News Worldwide.</p>
+                    </div>
+                </div>
+                <div class="service-row" style="margin-bottom: 0;">
+                    <div class="icon-sphere" style="background: linear-gradient(135deg, var(--neo-pink), var(--neo-purple)); box-shadow: 0 15px 30px rgba(255, 0, 200, 0.4);">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5z"/></svg>
+                    </div>
+                    <div>
+                        <h4 style="font-weight: 900; font-size: 1.2rem; color: var(--neo-pink);">VOD LIBRARY</h4>
+                        <p style="font-size: 0.95rem; color: #ccc;">4K Movies & Trending Anime.</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="reveal" style="animation-delay: 0.2s;">
+            <div class="buy-zone">
+                <div class="value-badge">VALUE: $179.00</div>
+                <h2 style="font-weight: 900; letter-spacing: -1.5px; margin-bottom: 5px; font-size: 1.8rem;">OWN IT TODAY</h2>
+                <div class="price-hero"><span>$</span>FREE</div>
+                <p style="color: #555; font-size: 1rem; font-weight: 600;">Lifetime Access Bundle</p>
+
+                <div id="paypal-container-EHHY23F6JBC3E"></div>
+                
+                <div style="margin-top: 25px; display: flex; justify-content: center; gap: 15px;">
+                    <span style="font-size: 0.65rem; color: #888; font-weight: 700; text-transform: uppercase;">✔ Instant Download</span>
+                    <span style="font-size: 0.65rem; color: #888; font-weight: 700; text-transform: uppercase;">✔ Ad-Free APKs</span>
+                </div>
+            </div>
+
+            <div class="glass-card" style="margin-top: 24px; text-align: center; border-color: var(--neo-blue); background: rgba(0, 242, 255, 0.05);">
+                <p style="font-size: 0.9rem; font-weight: 800; color: var(--neo-blue);">🔥 HIGH DEMAND</p>
+                <p style="font-size: 0.8rem; color: #fff; margin-top: 5px;">Bundle includes 3+ Streaming Apps & Pro Setup Guide.</p>
+            </div>
+        </main>
+
+    </div>
+
+    <script 
+      src="https://www.paypal.com/sdk/js?client-id=BAA1DO_MlIV1MEJTZoAEC2A8qIyLMlKqDy8fkPZjncCPnFonpWBW3QphbB2NJn_xtK7TS98PMDZHCBWOOI&components=hosted-buttons&disable-funding=venmo&currency=USD">
+    </script>
+
+    <script id="armor-logic">
+        (function() {
+            if (window.paypal) {
+                paypal.HostedButtons({
+                    hostedButtonId: "EHHY23F6JBC3E",
+                }).render("#paypal-container-EHHY23F6JBC3E");
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') window.history.back();
+            });
+        })();
+    </script>
+
+</body>
+</html>
